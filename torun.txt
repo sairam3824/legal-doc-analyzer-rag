@@ -1,0 +1,101 @@
+Legal Document Analyzer - Terminal Runbook
+=========================================
+
+Project path
+------------
+cd "/Users/sairammaruri/Documents/New git projects/legal-doc-analyzer-rag"
+
+First-time setup
+----------------
+1) Install dependencies
+npm install
+
+2) Create local env file
+cp .env.local.example .env.local
+
+3) Add required key to .env.local
+OPENAI_API_KEY=sk-your-key-here
+
+4) Optional API hardening
+# If set, non-browser API calls require bearer token
+# (same-origin browser requests from this app still work)
+API_ACCESS_TOKEN=replace-with-a-long-random-token
+
+# Optional local dev override for rate limits (not for production)
+# RATE_LIMIT_DISABLED=true
+
+Run in development
+------------------
+npm run dev
+
+Open in browser:
+http://localhost:3000
+
+Run in production mode (local)
+------------------------------
+1) Build
+npm run build
+
+2) Start server
+npm run start
+
+3) Open
+http://localhost:3000
+
+Health check
+------------
+# Public readiness endpoint
+curl -s http://localhost:3000/api/health
+
+Quality commands
+----------------
+- Lint:
+  npm run lint
+
+- Build verification:
+  npm run build
+
+Quick operational checks
+------------------------
+1) Upload a sample PDF/DOCX/TXT from UI
+2) Confirm analysis page loads
+3) Ask 2-3 chat questions
+4) Export report and verify `.md` download
+
+API calls with token (if API_ACCESS_TOKEN is set)
+-------------------------------------------------
+# Example (health does not require token)
+curl -s http://localhost:3000/api/health
+
+# Example protected request header format:
+# Authorization: Bearer <API_ACCESS_TOKEN>
+
+Supported files and limits
+--------------------------
+- Supported: .pdf, .docx, .txt
+- Max upload size: 10MB
+- API routes are rate-limited per IP
+
+Data behavior
+-------------
+- Document metadata/text persists at `.data/documents`
+- Embeddings/indexes are in-memory and can be rebuilt for chat from stored text
+
+Common fixes
+------------
+- If API key error appears:
+  verify `.env.local` has OPENAI_API_KEY and restart server
+
+- If API returns 401 Unauthorized:
+  include `Authorization: Bearer <API_ACCESS_TOKEN>` on API requests
+
+- If API returns 429 Too Many Requests:
+  retry after a short wait (rate-limit window)
+
+- If dependencies are out of sync:
+  rm -rf node_modules package-lock.json
+  npm install
+
+- If build fails unexpectedly:
+  npm run lint
+  npm run build
