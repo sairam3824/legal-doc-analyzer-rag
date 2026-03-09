@@ -263,4 +263,4 @@ This tool provides informational analysis and does not constitute legal advice. 
 
 ## License
 
-Apache-2.0 (see `LICENSE`).
+MIT (see `LICENSE`).
